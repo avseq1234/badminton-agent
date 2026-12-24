@@ -1,0 +1,132 @@
+{
+ "date": "2027-01-15",
+ "source": "Made-up posts, so the answers are known.",
+ "games": [
+  {
+   "organizer": "Marcus Demo",
+   "start": "18:00",
+   "end": "20:00",
+   "venue": "Clementi Sports Hall",
+   "level": "HB-LI",
+   "levels": [
+    "HB",
+    "LI"
+   ],
+   "and_above": false,
+   "fee": "$10",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  },
+  {
+   "organizer": "Marcus Demo",
+   "start": "20:00",
+   "end": "22:00",
+   "venue": "Clementi Sports Hall",
+   "level": "HB-LI",
+   "levels": [
+    "HB",
+    "LI"
+   ],
+   "and_above": false,
+   "fee": "$10",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  },
+  {
+   "organizer": "Priya Demo",
+   "start": "19:00",
+   "end": "22:00",
+   "venue": "Bishan Sports Hall",
+   "level": "LI & above",
+   "levels": [
+    "LI"
+   ],
+   "and_above": true,
+   "fee": "$16",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  },
+  {
+   "organizer": "Kelvin Demo",
+   "start": "20:00",
+   "end": "22:00",
+   "venue": "Jurong East SH",
+   "level": "LI-MI",
+   "levels": [
+    "LI",
+    "MI"
+   ],
+   "and_above": false,
+   "fee": "$12 men / $10 women",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  },
+  {
+   "organizer": "Mei Demo",
+   "start": "20:00",
+   "end": "22:00",
+   "venue": "Jurong East SH",
+   "level": "LI-MI",
+   "levels": [
+    "LI",
+    "MI"
+   ],
+   "and_above": false,
+   "fee": "$12 men / $10 women",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  },
+  {
+   "organizer": "Farid Demo",
+   "start": "21:00",
+   "end": "23:00",
+   "venue": "Tampines Hub",
+   "level": "LI",
+   "levels": [
+    "LI"
+   ],
+   "and_above": false,
+   "fee": "$8",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  },
+  {
+   "organizer": "Wendy Demo",
+   "start": "20:00",
+   "end": "22:00",
+   "venue": "Sengkang Sports Hall",
+   "level": "MBHB;HBLI",
+   "levels": [
+    "MB",
+    "HB",
+    "LI"
+   ],
+   "and_above": false,
+   "fee": "",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  },
+  {
+   "organizer": "Cup Demo",
+   "start": "19:00",
+   "end": "22:00",
+   "venue": "Woodlands Sports Hall",
+   "level": "LI and above",
+   "levels": [
+    "LI"
+   ],
+   "and_above": true,
+   "fee": "$50 per pair",
+   "posts": [],
+   "doubt": "",
+   "unclear": false
+  }
+ ]
+}

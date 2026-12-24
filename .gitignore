@@ -1,0 +1,18 @@
+# Secrets and logins
+.env
+key.txt
+*.session
+*.session-journal
+
+# Real posts, real names: tables, answers and saved posts stay on this computer
+output/
+archive/
+eval/
+
+# Local files
+demo/output/
+.venv/
+__pycache__/
+.pytest_cache/
+*.lock
+.DS_Store
