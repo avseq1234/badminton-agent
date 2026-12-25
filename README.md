@@ -1,5 +1,7 @@
 # Badminton Agent
 
+[![English](https://img.shields.io/badge/English-blue)](README.md) [![繁體中文](https://img.shields.io/badge/繁體中文-lightgrey)](README.zh-TW.md)
+
 Ask in plain words, in Chinese or English, and get a badminton game to join tonight.
 
 Games in Singapore are organised in busy Telegram groups: free-form posts with emoji, typos, several dates in one message
