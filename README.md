@@ -37,11 +37,65 @@ flowchart LR
 | `evaluate.py` | Scores the table against labelled answers |
 | `evaluate_agent.py` | Scores the agent's decisions |
 
+## Inside `agent.py`
+
+One message from the person is one turn. The model chooses a tool, code runs it and hands the result back, and this repeats until
+there is something to show.
+
+```mermaid
+flowchart TD
+    M["Message from the person<br/>phone numbers masked"] --> K["Model gets: rules, today's date and the next 13 days,<br/>the last 6 turns, 4 tools"]
+    K --> D{"What did it return?"}
+    D -->|search_games| F["Code filters the checked table"]
+    F -->|"matches, typical fee,<br/>how many each limit hid"| K
+    D -->|"bad arguments or<br/>an invented game id"| E["Error message"] --> K
+    D -->|"plain text with a<br/>time or a price"| N["Told once to use a tool"] --> K
+    D -->|ask_user| Q["Show one question"]
+    D -->|list_games| L["Show every match"]
+    D -->|recommend| R["Code fills in the facts<br/>and shows the picks"]
+    D -->|other plain text| P["Show it"]
+```
+
+| Tool | The model gives | The code does | Ends the turn |
+|---|---|---|---|
+| `search_games` | date, levels, optional time, price and area | filters the games and returns them with ids | no |
+| `list_games` | the same | shows every match, without the model retyping it | yes, unless nothing matches |
+| `ask_user` | one question | shows it; the answer starts the next turn | yes |
+| `recommend` | a summary, plus game ids with a reason each | adds time, venue, level, fee, organizer, warnings and link | yes |
+
+**Who decides what**
+
+| The model | The code |
+|---|---|
+| What the person means, and whether to ask back | Which dates, levels and times are valid |
+| Which limit to relax when there are too few games | How many games each limit hid (`hidden_by`) |
+| Which games fit best, and why | What a normal price is (`typical_fee`, the median) |
+| When to stop | The 8-step limit; the last step allows only `ask_user` or `recommend` |
+
+**How a search works** (`Finder`, then `_select`)
+
+1. Read the posts for that date and turn them into checked games. The result is kept for 30 minutes. LI and MI are always read
+   together, so asking for the other one next is instant.
+2. Drop games that have started, are full or are tournaments, then apply the time, price and area limits. Each dropped game is
+   counted under the first reason that applies.
+3. Keep a game when its price or area is unknown, instead of hiding it silently.
+4. Sort by start time, then price, and send at most 40 to the model. Organizer names are left out.
+
+**Example:** "Friday evening LI, not too expensive"
+
+1. The model calls `search_games` with Friday's date, `LI` and `start_from: 18:00`. "Not too expensive" has no number, so it sets no `max_fee`.
+2. The code returns the matching games and the typical fee.
+3. The model calls `recommend` with up to 3 ids that cost the typical fee or less, or state no fee.
+4. The code prints each game from the table. A reason that contains a digit is dropped, because it could be an unchecked fact.
+
+**Known gap:** the summary sentence and the questions are written by the model and are not checked against the table. The prompt
+asks for no made-up claims, but only the game details below the summary are guaranteed to come from the table.
+
 ## Design decisions
 
 - **The table is a pipeline, not an agent.** The steps never change, so plain code runs them. Only the conversation needs
   a model that decides what to do next.
-- **The model never types a fact.** It picks games by id; the program fills in time, place, price and link from the
+- **The model never types a game's details.** It picks games by id; the program fills in time, place, price and link from the
   checked table. An invented id is refused and sent back.
 - **Code does what code can do.** The model reads messy text. Level ranges, prices for a 2 or 3 hour game, duplicates and
   date limits are rules with unit tests, because the model answered those differently from run to run.
